@@ -42,9 +42,12 @@ overriding only layout and selected modules; Waybar recursively merges objects.
 The profile's CSS is rendered to the existing watched state/waybar.css file.
 Colour/CSS updates retain the bar process. Changing layout restarts only Waybar.
 
-The shared 46px compositor reservation remains. Bar geometry is x=12,y=8,
-w=1896,h=30 on the current monitor; the extra space below the thinner bar is
-intentional. Windows do not expand into it when switching between designs.
+Graphite reserves 38px (30px bar plus 8px top inset); Copper reserves 46px.
+Graphite uses margin-top=-30 to compensate for its reserved work area, keeping
+bar geometry x=12,y=8,w=1896,h=30. Switching designs adjusts the work area to
+match their respective bar heights. Restarting or hiding a bar within the same
+design does not change window geometry. Boring retains the last visual design's
+reservation, so pressure-mode toggles do not move windows.
 
 ## Validation
 

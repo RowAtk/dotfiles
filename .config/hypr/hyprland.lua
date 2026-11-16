@@ -27,7 +27,7 @@ hl.monitor({
     position = "auto",
     scale = "auto",
     -- Keep window geometry stable while Waybar restarts or is hidden.
-    reserved_area = { top = 46, bottom = 0, left = 0, right = 0 },
+    reserved_area = { top = graphite and 38 or 46, bottom = 0, left = 0, right = 0 },
 })
 
 -- Environment

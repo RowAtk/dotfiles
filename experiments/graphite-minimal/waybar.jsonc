@@ -2,6 +2,8 @@
     // Reuse the working actions, state indicators and duplicate-tray filters.
     "include": "/home/rowana/projects/wm-charcoal-copper/.config/waybar/config.jsonc",
     "height": 30,
+    // 8px top inset minus Graphite's permanent 38px reservation.
+    "margin-top": -30,
     "spacing": 0,
     "modules-left": ["hyprland/workspaces", "hyprland/window"],
     "modules-center": ["custom/media"],
