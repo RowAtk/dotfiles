@@ -10,6 +10,10 @@ local mode_file = io.open(os.getenv("HOME") .. "/.local/state/charcoal-copper/bo
 local boring = mode_file ~= nil
 if mode_file then mode_file:close() end
 
+local visual_file = io.open(os.getenv("HOME") .. "/.local/state/charcoal-copper/visual-design", "r")
+local graphite = visual_file ~= nil and visual_file:read("*l") == "graphite"
+if visual_file then visual_file:close() end
+
 local palette = { primary = "#d99a73", secondary = "#79b8ad" }
 local loaded, generated = pcall(dofile, os.getenv("HOME") .. "/.local/state/charcoal-copper/palette.lua")
 if loaded and type(generated) == "table" then
@@ -57,7 +61,7 @@ hl.config({
     },
 
     decoration = {
-        rounding = 8,
+        rounding = graphite and 4 or 8,
         rounding_power = 2,
         active_opacity = 1.0,
         inactive_opacity = 0.97,
@@ -482,11 +486,11 @@ hl.layer_rule({
 })
 
 hl.config({
-    animations = { enabled = not boring },
+    animations = { enabled = not boring and not graphite },
     decoration = {
-        blur = { enabled = not boring },
-        shadow = { enabled = not boring },
+        blur = { enabled = not boring and not graphite },
+        shadow = { enabled = not boring and not graphite },
         active_opacity = 1.0,
-        inactive_opacity = boring and 1.0 or 0.97,
+        inactive_opacity = (boring or graphite) and 1.0 or 0.97,
     },
 })

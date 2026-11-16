@@ -48,19 +48,27 @@ def main():
         raise SystemExit("Unknown desktop design: " + choice)
     with (STATE / "design.lock").open("w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
+        # Keep the last visual layout through manual/automatic Boring mode.
+        if choice != "boring":
+            (STATE / "visual-design").write_text(choice + "\n")
         mode = [sys.executable, str(ROOT / "scripts/desktop-mode.py")]
         # Explicit profiles decide timer state; direct leaf toggles preserve it.
         run(mode + ["--boring" if choice == "boring" else "--normal"])
-        if choice == "wallpaper":
+        if choice in ("wallpaper", "graphite"):
             current = STATE / "current-wallpaper"
             image = current.read_text().strip() if current.exists() else str(Path.home() / "wallpapers/landscape.jpg")
-            run([sys.executable, str(ROOT / "scripts/desktop-theme.py"), image])
+            run([sys.executable, str(ROOT / "scripts/desktop-theme.py"), image]
+                + (["--graphite"] if choice == "graphite" else []))
             run(["systemctl", "--user", "start", "charcoal-wallpaper.timer"])
         else:
             run(["systemctl", "--user", "stop", "charcoal-wallpaper.timer"])
             if choice != "boring":
-                run([sys.executable, str(ROOT / "scripts/desktop-theme.py"), "--copper"])
+                run([sys.executable, str(ROOT / "scripts/desktop-theme.py"),
+                     "--graphite" if choice == "graphite" else "--copper"])
         config = ROOT / ".config/waybar/config.jsonc"
+        visual = STATE / "visual-design"
+        if choice == "graphite" or (choice == "boring" and visual.exists() and visual.read_text().strip() == "graphite"):
+            config = ROOT / "experiments/graphite-minimal/waybar.jsonc"
         style = STATE / "waybar.css"
         if "ref" in design:
             snapshot = STATE / design["id"]

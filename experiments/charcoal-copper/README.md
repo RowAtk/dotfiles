@@ -1,5 +1,8 @@
 # Charcoal Copper Experiment
 
+Graphite Minimal is now an additional switchable profile; see
+../graphite-minimal/README.md. Copper's existing config and templates remain.
+
 Base commit: c204656. Branch: experiment/charcoal-copper.
 Worktree: /home/rowana/projects/wm-charcoal-copper.
 The live home worktree stays on main. Never copy this entire worktree over HOME.
