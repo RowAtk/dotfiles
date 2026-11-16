@@ -294,6 +294,12 @@ hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "r" }))
 hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "u" }))
 hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "d" }))
 
+-- Resize by 20px per step; hold the chord to repeat.
+hl.bind(mainMod .. " + CTRL + left", hl.dsp.window.resize({ x = -20, y = 0, relative = true }), { repeating = true })
+hl.bind(mainMod .. " + CTRL + right", hl.dsp.window.resize({ x = 20, y = 0, relative = true }), { repeating = true })
+hl.bind(mainMod .. " + CTRL + up", hl.dsp.window.resize({ x = 0, y = -20, relative = true }), { repeating = true })
+hl.bind(mainMod .. " + CTRL + down", hl.dsp.window.resize({ x = 0, y = 20, relative = true }), { repeating = true })
+
 -- Workspaces 1-10
 for i = 1, 10 do
     local key = tostring(i % 10)
@@ -309,6 +315,11 @@ for i = 1, 10 do
             workspace = tostring(i),
             follow = true,
         })
+    )
+
+    hl.bind(
+        mainMod .. " + CTRL + SHIFT + " .. key,
+        hl.dsp.window.move({ workspace = tostring(i), follow = false })
     )
 end
 

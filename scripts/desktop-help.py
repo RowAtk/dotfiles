@@ -10,20 +10,26 @@ STATE = Path.home() / ".local/state/charcoal-copper"
 
 # Reviewed against .config/hypr/hyprland.lua; do not list unconfigured defaults.
 SECTIONS = [
+    ("MOVE, RESIZE AND FLOAT", [
+        ("Super + Shift + V", "Toggle the focused window between floating and tiled"),
+        ("Super + left-button drag", "Move a window with the mouse"),
+        ("Super + right-button drag", "Resize a window with the mouse"),
+        ("Super + Ctrl + Left / Right", "Shrink / grow width in 20px steps; hold to repeat"),
+        ("Super + Ctrl + Up / Down", "Shrink / grow height in 20px steps; hold to repeat"),
+        ("Tiled resizing", "Adjusts the shared split; floating resizing changes the window size"),
+        ("Super + Shift + 1–9 / 0", "Move window to workspace 1–9 / 10 and follow it"),
+        ("Super + Ctrl + Shift + 1–9 / 0", "Send window there while staying on this workspace"),
+    ]),
     ("APPLICATIONS AND WINDOWS", [
         ("Super + Enter", "Open Kitty terminal"),
         ("Super + Space", "Open Vicinae launcher"),
         ("Super + B", "Open Firefox"),
         ("Super + Q", "Close the focused window"),
-        ("Super + Shift + V", "Toggle floating for the focused window"),
         ("Super + Arrow keys", "Focus the window in that direction"),
-        ("Super + left-button drag", "Move a window"),
-        ("Super + right-button drag", "Resize a window"),
         ("Super + Ctrl + M", "Open the session power dialog"),
     ]),
     ("WORKSPACES", [
         ("Super + 1–9 / 0", "Switch to workspace 1–9 / 10"),
-        ("Super + Shift + 1–9 / 0", "Move window to that workspace and follow it"),
         ("Super + Tab", "Return to the previous workspace"),
         ("Super + mouse wheel", "Cycle workspaces"),
         ("Three-finger horizontal swipe", "Switch workspace on a touchpad"),
@@ -83,8 +89,14 @@ def tooltip():
     return ("<b>Hyprland shortcuts</b>\n"
             "Super + Enter     Terminal\nSuper + Space     Launcher\n"
             "Super + Q         Close window\nSuper + arrows    Focus window\n"
-            "Super + 1–0       Switch workspace\nSuper + Shift + 1–0   Move and follow\n"
-            "Super + Shift + V     Toggle floating\nSuper + Alt + T   Desktop designs\n"
+            "\n<b>Move, resize and float</b>\n"
+            "Super + left drag     Move window\nSuper + right drag    Resize window\n"
+            "Super + Ctrl + arrows     Resize in 20px steps\n"
+            "Super + Shift + V     Toggle floating\n"
+            "Super + 1–9 / 0       Switch workspace\n"
+            "Super + Shift + 1–9 / 0    Move and follow\n"
+            "Super + Ctrl + Shift + 1–9 / 0    Send without following\n\n"
+            "Super + Alt + T   Desktop designs\n"
             "Super + F1        Full guide\n\nClick for all shortcuts and bar controls.")
 
 

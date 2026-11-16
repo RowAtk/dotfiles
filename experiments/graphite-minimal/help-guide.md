@@ -14,6 +14,12 @@ The on-click guide is rendered to state/hyprland-guide.txt under charcoal-copper
 No background guide process runs while closed. The tooltip helper runs at bar
 startup and hourly; reloading bar config refreshes it after content edits.
 
+Move/resize/floating controls are now prominent in both hover and full guides.
+New repeating Super+Ctrl+arrows resize width/height in 20px steps. Existing
+Super+Shift+number moves and follows; new Super+Ctrl+Shift+number sends without
+following. Number 0 means workspace 10. Existing Super+Shift+V toggles floating;
+Super+left/right drag moves/resizes. All bindings live in the shared Lua source.
+
 Existing Zenity supplies the native Wayland text window. No package additions.
 All documented keyboard combinations checked against hyprctl -j binds;
 tooltip markup parsed successfully. Live preview confirmed floating=true,
