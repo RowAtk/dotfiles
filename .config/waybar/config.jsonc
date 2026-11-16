@@ -30,6 +30,7 @@
         "idle_inhibitor",
         "group/tray",
         "custom/notifications",
+        "custom/help",
         "custom/power"
     ],
 
@@ -45,6 +46,13 @@
     "custom/system": {
         "format": "󰘮",
         "tooltip-format": "System"
+    },
+    "custom/help": {
+        "exec": "python3 /home/rowana/projects/wm-charcoal-copper/scripts/desktop-help.py --waybar",
+        "return-type": "json",
+        "interval": 3600,
+        "format": "{}",
+        "on-click": "python3 /home/rowana/projects/wm-charcoal-copper/scripts/desktop-help.py"
     },
     "group/tray": {
         "orientation": "horizontal",

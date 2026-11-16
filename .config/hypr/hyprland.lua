@@ -285,6 +285,7 @@ hl.bind(mainMod .. " + CTRL + M", hl.dsp.exec_cmd("hyprshutdown"))
 hl.bind(mainMod .. " + SHIFT + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
+hl.bind(mainMod .. " + F1", hl.dsp.exec_cmd("python3 /home/rowana/projects/wm-charcoal-copper/scripts/desktop-help.py"))
 hl.bind(mainMod .. " + ALT + T", hl.dsp.exec_cmd("python3 /home/rowana/projects/wm-charcoal-copper/scripts/desktop-design.py"))
 
 -- Native application shortcuts stay with the application; SUPER controls the WM.
@@ -407,6 +408,15 @@ hl.bind(
 -- ============================================================
 -- Window rules
 -- ============================================================
+
+-- Keep the desktop guide from rearranging tiled windows.
+hl.window_rule({
+    name = "float-desktop-guide",
+    match = { title = "^Hyprland Guide$" },
+    float = true,
+    center = true,
+    size = { 960, 720 },
+})
 
 -- Ignore application maximize requests
 hl.window_rule({

@@ -26,6 +26,9 @@ retains the same 95%/90% pressure policy and recovery hysteresis.
 
 ## Controls and persistence
 
+Both designs have a help icon (hover for shortcuts, click for a full guide) and
+Super+F1. See help-guide.md for content maintenance, validation and cleanup.
+
 Use the existing Super+Alt+T design selector, or:
 
     python3 ~/projects/wm-charcoal-copper/scripts/desktop-design.py graphite

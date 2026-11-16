@@ -93,7 +93,7 @@ button:hover {
 /* Equal 32px icon slots; leave text and numeric module widths intact. */
 #network, #bluetooth, #idle_inhibitor, #custom-wallpaper, #custom-system,
 #custom-notifications, #custom-power, #custom-mode, #custom-designs,
-#custom-tray, #power-profiles-daemon {
+#custom-tray, #custom-help, #power-profiles-daemon {
     min-width: 20px;
     padding: 0 6px;
     margin-left: 0;
