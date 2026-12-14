@@ -2,40 +2,123 @@
 {
     "layer": "top",
     "position": "top",
-    "height": 34,
-    "margin-top": 8,
+    "exclusive": false,
+    "reload_style_on_change": true,
+    "height": 38,
+    // Non-exclusive layers start below Hyprland's 46px reservation: 8 - 46.
+    "margin-top": -38,
     "margin-left": 12,
     "margin-right": 12,
-    "spacing": 8,
+    "spacing": 2,
 
     "modules-left": [
         "hyprland/workspaces",
-        "idle_inhibitor"
-    ],
-    "modules-center": [
         "hyprland/window"
     ],
+    "modules-center": [
+        "clock"
+    ],
     "modules-right": [
-        "tray",
+        "custom/media",
+        "group/system",
         "custom/wallpaper",
-        "custom/updates",
+        "custom/mode",
+        "custom/designs",
         "pulseaudio",
         "network",
         "bluetooth",
-        "power-profiles-daemon",
-        "temperature",
-        "cpu",
-        "memory",
-        "clock",
+        "idle_inhibitor",
+        "group/tray",
+        "custom/notifications",
+        "custom/help",
         "custom/power"
     ],
+
+    "group/system": {
+        "orientation": "horizontal",
+        "drawer": {
+            "transition-duration": 250,
+            "children-class": "system-detail",
+            "transition-left-to-right": false
+        },
+        "modules": ["custom/system", "cpu", "memory", "temperature", "custom/updates", "power-profiles-daemon"]
+    },
+    "custom/system": {
+        "format": "󰘮",
+        "tooltip-format": "System"
+    },
+    "custom/help": {
+        "exec": "python3 /home/rowana/projects/wm-charcoal-copper/scripts/desktop-help.py --waybar",
+        "return-type": "json",
+        "interval": 3600,
+        "format": "{}",
+        "on-click": "systemd-run --user --scope --collect --quiet python3 /home/rowana/projects/wm-charcoal-copper/scripts/desktop-help.py"
+    },
+    "group/tray": {
+        "orientation": "horizontal",
+        "drawer": {
+            "transition-duration": 150,
+            "children-class": "tray-detail",
+            "transition-left-to-right": false
+        },
+        "modules": ["custom/tray", "tray"]
+    },
+    "custom/tray": {
+        "format": "󰇘",
+        "tooltip-format": "Application tray — hover to expand"
+    },
+    "custom/mode": {
+        "exec": "python3 /home/rowana/projects/wm-charcoal-copper/scripts/desktop-mode.py --status",
+        "return-type": "json",
+        "interval": 3,
+        "format": "{}",
+        "on-click": "systemd-run --user --scope --collect --quiet python3 /home/rowana/projects/wm-charcoal-copper/scripts/desktop-mode.py",
+        "tooltip": true
+    },
+    "custom/designs": {
+        "format": "󰏘",
+        "tooltip-format": "Desktop designs",
+        "on-click": "systemd-run --user --scope --collect --quiet python3 /home/rowana/projects/wm-charcoal-copper/scripts/desktop-design.py"
+    },
+    "custom/notifications": {
+        "exec": "swaync-client -swb",
+        "return-type": "json",
+        "restart-interval": 3,
+        "format": "{icon}",
+        "format-icons": {
+            "notification": "󰅸",
+            "none": "󰂜",
+            "dnd-notification": "󰪑",
+            "dnd-none": "󰪑",
+            "inhibited-notification": "󰅸",
+            "inhibited-none": "󰂜",
+            "dnd-inhibited-notification": "󰪑",
+            "dnd-inhibited-none": "󰪑"
+        },
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw",
+        "tooltip": true
+    },
+    "custom/media": {
+        "exec": "python3 /home/rowana/projects/wm-charcoal-copper/scripts/waybar-media.py",
+        "return-type": "json",
+        "restart-interval": 3,
+        "format": "{}",
+        "min-length": 38,
+        "max-length": 38,
+        "align": 0,
+        "on-click": "playerctl --player=spotify play-pause",
+        "on-click-right": "playerctl --player=spotify next",
+        "on-click-middle": "playerctl --player=spotify previous"
+    },
 
     "hyprland/workspaces": {
         "all-outputs": true,
         "disable-scroll": false,
         "warp-on-scroll": false,
         "sort-by-number": true,
-        "format": "{icon}",
+        "format": "{name}",
+        "persistent-workspaces": {"*": [1, 2, 3, 4, 5]},
         "format-icons": {
             "1": "1",
             "2": "2",
@@ -55,7 +138,10 @@
 
     "hyprland/window": {
         "format": "{}",
-        "max-length": 72,
+        "max-length": 22,
+        "min-length": 22,
+        "icon": true,
+        "icon-size": 16,
         "separate-outputs": true,
         "rewrite": {
             "": "Desktop"
@@ -67,91 +153,98 @@
         "tooltip-format-activated": "Idle inhibitor active",
         "tooltip-format-deactivated": "Idle inhibitor inactive",
         "format-icons": {
-            "activated": "",
-            "deactivated": ""
+            "activated": "󰛐",
+            "deactivated": "󰛑"
         }
     },
 
     "tray": {
         "icon-size": 16,
-        "spacing": 8
+        "spacing": 8,
+        // Dedicated widgets below handle these; keep applets running for agents.
+        "ignore-list": ["nm_applet", "nm-applet", "blueman"]
     },
 
     "pulseaudio": {
-        "format": "{icon} {volume}%",
-        "format-muted": "󰝟 muted",
-        "format-source": " {volume}%",
-        "format-source-muted": " muted",
+        "format": "<span font_desc='Symbols Nerd Font 12'>{icon}</span> {volume}%",
+        "format-muted": "<span font_desc='Symbols Nerd Font 12'>󰖁</span> muted",
+        "format-source": "<span font_desc='Symbols Nerd Font 12'>󰍬</span> {volume}%",
+        "format-source-muted": "<span font_desc='Symbols Nerd Font 12'>󰍭</span> muted",
         "format-icons": {
-            "headphone": "",
-            "headset": "",
-            "portable": "",
-            "car": "",
-            "default": ["", "", ""]
+            "headphone": "󰋋",
+            "headset": "󰋋",
+            "portable": "󰕾",
+            "car": "󰕾",
+            "default": ["󰕿", "󰖀", "󰕾"]
         },
         "scroll-step": 5,
-        "on-click": "pavucontrol",
+        "on-click": "systemd-run --user --scope --collect --quiet pavucontrol",
         "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
     },
 
     "network": {
-        "format-wifi": " {essid}",
-        "format-ethernet": "󰈀 wired",
-        "format-linked": "󰈀 link",
-        "format-disconnected": "󰤮 offline",
-        "tooltip-format-wifi": "{ifname}: {ipaddr}/{cidr}\nSignal: {signalStrength}%",
+        "format-wifi": "{icon}",
+        "format-icons": ["󰤟", "󰤢", "󰤥", "󰤨"],
+        "format-ethernet": "󰈀",
+        "format-linked": "󰈀",
+        "format-disconnected": "󰤮",
+        "tooltip-format-wifi": "{essid}\n{ifname}: {ipaddr}/{cidr}\nSignal: {signalStrength}%\nClick to manage connections",
         "tooltip-format-ethernet": "{ifname}: {ipaddr}/{cidr}",
         "tooltip-format-disconnected": "Network disconnected",
-        "on-click": "nm-connection-editor"
+        "on-click": "systemd-run --user --scope --collect --quiet nm-connection-editor"
     },
 
     "bluetooth": {
-        "format": " {status}",
-        "format-connected": " {device_alias}",
-        "format-connected-battery": " {device_alias} {device_battery_percentage}%",
-        "format-disabled": "󰂲 off",
-        "format-off": "󰂲 off",
+        "format": "󰂯",
+        "format-connected": "󰂱",
+        "format-connected-battery": "󰂱",
+        "format-disabled": "󰂲",
+        "format-off": "󰂲",
         "tooltip-format": "{controller_alias}\t{controller_address}",
         "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
         "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
         "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%",
-        "on-click": "blueman-manager"
+        "on-click": "systemd-run --user --scope --collect --quiet blueman-manager"
     },
 
     "power-profiles-daemon": {
         "format": "{icon}",
         "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
         "format-icons": {
-            "performance": "",
-            "balanced": "",
-            "power-saver": "",
-            "default": ""
+            "performance": "󱐋",
+            "balanced": "󰗑",
+            "power-saver": "󰌪",
+            "default": "󱐋"
         }
     },
 
     "temperature": {
         "hwmon-path": "/sys/class/hwmon/hwmon1/temp1_input",
         "critical-threshold": 85,
-        "format": " {temperatureC}°C",
-        "format-critical": " {temperatureC}°C",
+        "format": "󰔏 {temperatureC}°C",
+        "format-critical": "󰸁 {temperatureC}°C",
         "tooltip": false
     },
 
     "cpu": {
         "interval": 2,
-        "format": " {usage}%",
+        "format": "󰘚 {usage:3}%",
+        "min-length": 6,
+        "max-length": 6,
         "tooltip": false
     },
 
     "memory": {
         "interval": 5,
-        "format": " {}%"
+        "format": "󰍛 {percentage:3}%",
+        "min-length": 6,
+        "max-length": 6
     },
 
     "clock": {
         "interval": 60,
-        "format": " {:%a %d %b  %I:%M %p}",
-        "format-alt": " {:%Y-%m-%d}",
+        "format": "󰅐 {:%a %d %b  %I:%M %p}",
+        "format-alt": "󰸘 {:%Y-%m-%d}",
         "tooltip-format": "<big>{:%B %Y}</big>\n<tt><small>{calendar}</small></tt>",
         "calendar": {
             "mode": "month",
@@ -165,7 +258,7 @@
     },
 
     "custom/power": {
-        "format": "",
+        "format": "󰐥",
         "tooltip": false,
         "on-click": "command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch exit"
     },
@@ -175,13 +268,14 @@
         "exec": "sh -c 'official=$(checkupdates 2>/dev/null | wc -l); aur=$(yay -Qua 2>/dev/null | wc -l); total=$((official + aur)); printf \"󰚰 %s\\n\" \"$total\"'",
         "tooltip": true,
         "tooltip-format": "Available package updates",
-        "on-click": "kitty -e yay"
+        "on-click": "systemd-run --user --scope --collect --quiet kitty -e yay"
     },
 
     "custom/wallpaper": {
-        "format": "",
+        "format": "󰸉",
         "tooltip": true,
         "tooltip-format": "Next wallpaper",
-        "on-click": "/home/rowana/bin/randwall"
+        "on-click": "systemd-run --user --scope --collect --quiet python3 /home/rowana/projects/wm-charcoal-copper/scripts/desktop-theme.py --random",
+        "on-click-right": "systemd-run --user --scope --collect --quiet python3 /home/rowana/projects/wm-charcoal-copper/scripts/desktop-theme.py --copper"
     }
 }

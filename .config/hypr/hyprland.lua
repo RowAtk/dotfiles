@@ -6,12 +6,28 @@ local menu        = "vicinae toggle"
 local browser     = "firefox"
 local mainMod     = "SUPER"
 
+local mode_file = io.open(os.getenv("HOME") .. "/.local/state/charcoal-copper/boring", "r")
+local boring = mode_file ~= nil
+if mode_file then mode_file:close() end
+
+local visual_file = io.open(os.getenv("HOME") .. "/.local/state/charcoal-copper/visual-design", "r")
+local graphite = visual_file ~= nil and visual_file:read("*l") == "graphite"
+if visual_file then visual_file:close() end
+
+local palette = { primary = "#d99a73", secondary = "#79b8ad" }
+local loaded, generated = pcall(dofile, os.getenv("HOME") .. "/.local/state/charcoal-copper/palette.lua")
+if loaded and type(generated) == "table" then
+    palette = generated
+end
+
 -- Monitor
 hl.monitor({
     output = "",
     mode = "preferred",
     position = "auto",
     scale = "auto",
+    -- Keep window geometry stable while Waybar restarts or is hidden.
+    reserved_area = { top = graphite and 38 or 46, bottom = 0, left = 0, right = 0 },
 })
 
 -- Environment
@@ -35,8 +51,8 @@ hl.config({
         col = {
             active_border = {
                 colors = {
-                    "rgba(7dd3fbee)",
-                    "rgba(f472b6ee)",
+                    "rgba(" .. palette.primary:sub(2) .. "ee)",
+                    "rgba(" .. palette.secondary:sub(2) .. "ee)",
                 },
                 angle = 35,
             },
@@ -45,10 +61,10 @@ hl.config({
     },
 
     decoration = {
-        rounding = 12,
+        rounding = graphite and 4 or 8,
         rounding_power = 2,
-        active_opacity = 0.98,
-        inactive_opacity = 0.86,
+        active_opacity = 1.0,
+        inactive_opacity = 0.97,
 
         shadow = {
             enabled = true,
@@ -86,9 +102,9 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("nm-applet")
     hl.exec_cmd("blueman-applet")
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
-    hl.exec_cmd("waybar")
-    hl.exec_cmd("hyprpaper")
-    hl.exec_cmd("pidof hypridle >/dev/null || hypridle")
+    hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY HYPRLAND_INSTANCE_SIGNATURE && systemctl --user restart charcoal-desktop-restore.service")
+    hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY HYPRLAND_INSTANCE_SIGNATURE && systemctl --user start hypridle.service")
+    hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY HYPRLAND_INSTANCE_SIGNATURE && systemctl --user start charcoal-resource-guard.service")
     hl.exec_cmd("vicinae server")
 end)
 
@@ -262,55 +278,27 @@ hl.gesture({
 -- Keybinds
 -- ============================================================
 
--- macOS-like Command shortcuts. Hyprland owns SUPER, so translate the common
--- app shortcuts to their Linux Ctrl equivalents.
-local ctrlKeys = {
-    "A", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L",
-    "N", "O", "P", "R", "S", "T", "U", "V", "W", "X", "Y", "Z",
-}
-
-for _, key in ipairs(ctrlKeys) do
-    hl.bind(
-        mainMod .. " + " .. key,
-        hl.dsp.send_shortcut({
-            mods = "CTRL",
-            key = key,
-        }),
-        { repeating = true }
-    )
-end
-
--- macOS-style redo
-hl.bind(
-    mainMod .. " + SHIFT + Z",
-    hl.dsp.send_shortcut({
-        mods = "CTRL",
-        key = "Y",
-    }),
-    { repeating = true }
-)
-
 -- Applications / window management
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close({}))
-hl.bind(mainMod .. " + M", hl.dsp.window.move({ workspace = "special:minimized", follow = false }))
-hl.bind(mainMod .. " + SHIFT + M", hl.dsp.focus({ workspace = "special:minimized" }))
 hl.bind(mainMod .. " + CTRL + M", hl.dsp.exec_cmd("hyprshutdown"))
 hl.bind(mainMod .. " + SHIFT + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
+hl.bind(mainMod .. " + F1", hl.dsp.exec_cmd("python3 /home/rowana/projects/wm-charcoal-copper/scripts/desktop-help.py"))
+hl.bind(mainMod .. " + ALT + T", hl.dsp.exec_cmd("python3 /home/rowana/projects/wm-charcoal-copper/scripts/desktop-design.py"))
 
--- macOS-style text navigation in GUI apps
-hl.bind(mainMod .. " + left", hl.dsp.send_shortcut({ mods = "", key = "HOME" }), { repeating = true })
-hl.bind(mainMod .. " + right", hl.dsp.send_shortcut({ mods = "", key = "END" }), { repeating = true })
-hl.bind(mainMod .. " + up", hl.dsp.send_shortcut({ mods = "CTRL", key = "HOME" }), { repeating = true })
-hl.bind(mainMod .. " + down", hl.dsp.send_shortcut({ mods = "CTRL", key = "END" }), { repeating = true })
+-- Native application shortcuts stay with the application; SUPER controls the WM.
+hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "l" }))
+hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "r" }))
+hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "u" }))
+hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "d" }))
 
--- Window focus, moved off the plain Command-arrow muscle memory
-hl.bind(mainMod .. " + ALT + left",  hl.dsp.focus({ direction = "l" }))
-hl.bind(mainMod .. " + ALT + right", hl.dsp.focus({ direction = "r" }))
-hl.bind(mainMod .. " + ALT + up",    hl.dsp.focus({ direction = "u" }))
-hl.bind(mainMod .. " + ALT + down",  hl.dsp.focus({ direction = "d" }))
+-- Resize by 20px per step; hold the chord to repeat.
+hl.bind(mainMod .. " + CTRL + left", hl.dsp.window.resize({ x = -20, y = 0, relative = true }), { repeating = true })
+hl.bind(mainMod .. " + CTRL + right", hl.dsp.window.resize({ x = 20, y = 0, relative = true }), { repeating = true })
+hl.bind(mainMod .. " + CTRL + up", hl.dsp.window.resize({ x = 0, y = -20, relative = true }), { repeating = true })
+hl.bind(mainMod .. " + CTRL + down", hl.dsp.window.resize({ x = 0, y = 20, relative = true }), { repeating = true })
 
 -- Workspaces 1-10
 for i = 1, 10 do
@@ -327,6 +315,11 @@ for i = 1, 10 do
             workspace = tostring(i),
             follow = true,
         })
+    )
+
+    hl.bind(
+        mainMod .. " + CTRL + SHIFT + " .. key,
+        hl.dsp.window.move({ workspace = tostring(i), follow = false })
     )
 end
 
@@ -427,6 +420,15 @@ hl.bind(
 -- Window rules
 -- ============================================================
 
+-- Keep the desktop guide from rearranging tiled windows.
+hl.window_rule({
+    name = "float-desktop-guide",
+    match = { title = "^Hyprland Guide$" },
+    float = true,
+    center = true,
+    size = { 960, 720 },
+})
+
 -- Ignore application maximize requests
 hl.window_rule({
     name = "suppress-maximize",
@@ -499,7 +501,17 @@ hl.layer_rule({
     match = {
         namespace = "vicinae",
     },
-    blur = true,
+    blur = not boring,
     ignore_alpha = 0,
     no_anim = true,
+})
+
+hl.config({
+    animations = { enabled = not boring and not graphite },
+    decoration = {
+        blur = { enabled = not boring and not graphite },
+        shadow = { enabled = not boring and not graphite },
+        active_opacity = 1.0,
+        inactive_opacity = (boring or graphite) and 1.0 or 0.97,
+    },
 })

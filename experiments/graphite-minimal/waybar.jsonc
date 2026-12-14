@@ -1,0 +1,42 @@
+{
+    // Reuse the working actions, state indicators and duplicate-tray filters.
+    "include": "/home/rowana/projects/wm-charcoal-copper/.config/waybar/config.jsonc",
+    "height": 30,
+    // 8px top inset minus Graphite's permanent 38px reservation.
+    "margin-top": -30,
+    "spacing": 0,
+    "modules-left": ["hyprland/workspaces", "hyprland/window"],
+    "modules-center": ["custom/media"],
+    "modules-right": ["pulseaudio", "network", "bluetooth", "custom/notifications", "custom/mode", "custom/help", "group/controls", "clock"],
+    "group/controls": {
+        "orientation": "horizontal",
+        "drawer": {
+            "transition-duration": 150,
+            "children-class": "control-detail",
+            "transition-left-to-right": false
+        },
+        "modules": ["custom/controls", "custom/designs", "custom/wallpaper", "idle_inhibitor", "cpu", "memory", "temperature", "custom/updates", "power-profiles-daemon", "tray", "custom/power"]
+    },
+    "custom/controls": {
+        "format": "󰇘",
+        "tooltip-format": "Desktop controls — hover to expand\nDesigns · wallpaper · idle · system · applications · power"
+    },
+    "hyprland/workspaces": {
+        "format": "{name}",
+        "format-icons": {"default": "·", "active": "●"}
+    },
+    "hyprland/window": {
+        "min-length": 30,
+        "max-length": 36,
+        "icon": false
+    },
+    "clock": {
+        "format": "{:%H:%M}",
+        "format-alt": "{:%d %b}",
+        "interval": 60
+    },
+    "custom/wallpaper": {
+        "tooltip-format": "Next wallpaper · Graphite accents stay fixed",
+        "on-click-right": "systemd-run --user --scope --collect --quiet python3 /home/rowana/projects/wm-charcoal-copper/scripts/desktop-design.py graphite"
+    }
+}

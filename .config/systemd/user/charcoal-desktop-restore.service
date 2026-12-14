@@ -1,0 +1,17 @@
+[Unit]
+Description=Restore desktop design after Hyprland session startup
+PartOf=graphical-session.target
+Wants=charcoal-waybar.service
+After=graphical-session.target charcoal-waybar.service
+ConditionEnvironment=WAYLAND_DISPLAY
+ConditionEnvironment=HYPRLAND_INSTANCE_SIGNATURE
+StartLimitIntervalSec=180
+StartLimitBurst=6
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/python3 /home/rowana/projects/wm-charcoal-copper/scripts/desktop-design.py --restore
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=120
