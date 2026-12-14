@@ -26,6 +26,9 @@ retains the same 95%/90% pressure policy and recovery hysteresis.
 
 ## Controls and persistence
 
+Waybar is now supervised independently of theme restoration. See startup-fix.md
+for startup retries, journal logs, validation and rollback.
+
 Both designs have a help icon (hover for shortcuts, click for a full guide) and
 Super+F1. See help-guide.md for content maintenance, validation and cleanup.
 

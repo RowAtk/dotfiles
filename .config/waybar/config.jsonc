@@ -52,7 +52,7 @@
         "return-type": "json",
         "interval": 3600,
         "format": "{}",
-        "on-click": "python3 /home/rowana/projects/wm-charcoal-copper/scripts/desktop-help.py"
+        "on-click": "systemd-run --user --scope --collect --quiet python3 /home/rowana/projects/wm-charcoal-copper/scripts/desktop-help.py"
     },
     "group/tray": {
         "orientation": "horizontal",
@@ -72,13 +72,13 @@
         "return-type": "json",
         "interval": 3,
         "format": "{}",
-        "on-click": "python3 /home/rowana/projects/wm-charcoal-copper/scripts/desktop-mode.py",
+        "on-click": "systemd-run --user --scope --collect --quiet python3 /home/rowana/projects/wm-charcoal-copper/scripts/desktop-mode.py",
         "tooltip": true
     },
     "custom/designs": {
         "format": "󰏘",
         "tooltip-format": "Desktop designs",
-        "on-click": "python3 /home/rowana/projects/wm-charcoal-copper/scripts/desktop-design.py"
+        "on-click": "systemd-run --user --scope --collect --quiet python3 /home/rowana/projects/wm-charcoal-copper/scripts/desktop-design.py"
     },
     "custom/notifications": {
         "exec": "swaync-client -swb",
@@ -178,7 +178,7 @@
             "default": ["󰕿", "󰖀", "󰕾"]
         },
         "scroll-step": 5,
-        "on-click": "pavucontrol",
+        "on-click": "systemd-run --user --scope --collect --quiet pavucontrol",
         "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
     },
 
@@ -191,7 +191,7 @@
         "tooltip-format-wifi": "{essid}\n{ifname}: {ipaddr}/{cidr}\nSignal: {signalStrength}%\nClick to manage connections",
         "tooltip-format-ethernet": "{ifname}: {ipaddr}/{cidr}",
         "tooltip-format-disconnected": "Network disconnected",
-        "on-click": "nm-connection-editor"
+        "on-click": "systemd-run --user --scope --collect --quiet nm-connection-editor"
     },
 
     "bluetooth": {
@@ -204,7 +204,7 @@
         "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
         "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
         "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%",
-        "on-click": "blueman-manager"
+        "on-click": "systemd-run --user --scope --collect --quiet blueman-manager"
     },
 
     "power-profiles-daemon": {
@@ -268,14 +268,14 @@
         "exec": "sh -c 'official=$(checkupdates 2>/dev/null | wc -l); aur=$(yay -Qua 2>/dev/null | wc -l); total=$((official + aur)); printf \"󰚰 %s\\n\" \"$total\"'",
         "tooltip": true,
         "tooltip-format": "Available package updates",
-        "on-click": "kitty -e yay"
+        "on-click": "systemd-run --user --scope --collect --quiet kitty -e yay"
     },
 
     "custom/wallpaper": {
         "format": "󰸉",
         "tooltip": true,
         "tooltip-format": "Next wallpaper",
-        "on-click": "python3 /home/rowana/projects/wm-charcoal-copper/scripts/desktop-theme.py --random",
-        "on-click-right": "python3 /home/rowana/projects/wm-charcoal-copper/scripts/desktop-theme.py --copper"
+        "on-click": "systemd-run --user --scope --collect --quiet python3 /home/rowana/projects/wm-charcoal-copper/scripts/desktop-theme.py --random",
+        "on-click-right": "systemd-run --user --scope --collect --quiet python3 /home/rowana/projects/wm-charcoal-copper/scripts/desktop-theme.py --copper"
     }
 }

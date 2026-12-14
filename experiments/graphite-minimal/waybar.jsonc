@@ -37,6 +37,6 @@
     },
     "custom/wallpaper": {
         "tooltip-format": "Next wallpaper · Graphite accents stay fixed",
-        "on-click-right": "python3 /home/rowana/projects/wm-charcoal-copper/scripts/desktop-design.py graphite"
+        "on-click-right": "systemd-run --user --scope --collect --quiet python3 /home/rowana/projects/wm-charcoal-copper/scripts/desktop-design.py graphite"
     }
 }

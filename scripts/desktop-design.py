@@ -91,7 +91,13 @@ def main():
                 unchanged = (Path("/proc") / pids[0] / "cmdline").read_bytes().split(b"\0")[:-1] == [arg.encode() for arg in command]
             except FileNotFoundError:
                 pass
-        if not unchanged:
+        plan = STATE / "waybar-launch.tmp"
+        plan.write_text(json.dumps({"config": str(config), "style": str(style)}) + "\n")
+        os.replace(plan, STATE / "waybar-launch.json")
+        managed = run(["systemctl", "--user", "is-active", "charcoal-waybar.service"],
+                      check=False, capture_output=True).returncode == 0
+        if not managed:
+            # Adopt the old unsupervised process once; subsequent changes use systemd.
             run(["pkill", "-x", "waybar"], check=False)
             for _ in range(30):
                 if run(["pgrep", "-x", "waybar"], check=False, capture_output=True).returncode:
@@ -99,12 +105,14 @@ def main():
                 time.sleep(0.1)
             else:
                 raise SystemExit("Waybar did not stop; refusing to start a duplicate.")
-            with (STATE / "waybar.log").open("a") as log:
-                process = subprocess.Popen(command, stdin=subprocess.DEVNULL,
-                                           stdout=log, stderr=log, start_new_session=True)
+            run(["systemctl", "--user", "start", "charcoal-waybar.service"])
+        elif not unchanged:
+            run(["systemctl", "--user", "restart", "charcoal-waybar.service"])
+        if not managed or not unchanged:
             time.sleep(1)
-            if process.poll() is not None:
-                raise SystemExit("Waybar failed; inspect " + str(STATE / "waybar.log"))
+            if run(["systemctl", "--user", "is-active", "charcoal-waybar.service"],
+                   check=False, capture_output=True).returncode:
+                raise SystemExit("Waybar failed; inspect journalctl --user -u charcoal-waybar.service")
         temporary = STATE / "design.tmp"
         temporary.write_text(choice + "\n")
         os.replace(temporary, selected)
