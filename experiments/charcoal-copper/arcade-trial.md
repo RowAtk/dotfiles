@@ -1,5 +1,8 @@
 # Midnight Maze trial
 
+2026-12-14: saver launch/dismiss now uses a temporary empty ordinary workspace
+and an input-only resume listener. See ../graphite-minimal/idle-resume-fix.md.
+
 2026-11-16: replaced the falling-letter prototype with an original,
 self-playing Pac-Man-inspired maze. Random connected layouts, four ghosts,
 pellets, power pellets, lives and automatic new rounds. All artwork is drawn
