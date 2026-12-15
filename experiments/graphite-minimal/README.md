@@ -38,7 +38,9 @@ Use the existing Super+Alt+T design selector, or:
     python3 ~/projects/wm-charcoal-copper/scripts/desktop-design.py copper
     python3 ~/projects/wm-charcoal-copper/scripts/desktop-design.py wallpaper
 
-Graphite appears as its own profile. The selected design is restored at login.
+Graphite appears as its own profile. Login restores the last visual design;
+Boring mode is reset off at login. The resource guard may enable it later under
+sustained load, and manual Boring still remains available during a session.
 Runtime visual-design stores the last visual layout independently of Boring's
 flag, so manual and automatic Boring retain the Graphite bar and return to the
 correct compositor settings. Automatic recovery uses mode-restore.json as before.

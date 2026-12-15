@@ -68,7 +68,7 @@ SECTIONS = [
         ("Idle inhibitor active", "Idle actions are inhibited"),
         ("CPU ≥95% OR memory ≥90%", "Boring after ~15 seconds of sustained system pressure"),
         ("Automatic recovery", "CPU <75% AND memory <80% for 60s; at least 90s in Boring"),
-        ("Manual Boring", "Stays selected until you switch it off"),
+        ("Manual Boring", "Stays selected this session; login restores the last visual design"),
     ]),
 ]
 

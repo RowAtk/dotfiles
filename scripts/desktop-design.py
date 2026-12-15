@@ -18,6 +18,22 @@ def run(args, check=True, **kwargs):
     return subprocess.run(args, check=check, text=True, timeout=90, **kwargs)
 
 
+def startup_design(designs):
+    """Restore a visual design at login; Boring is session-only."""
+    valid = {d["id"] for d in designs} - {"boring"}
+    for name in ("design", "visual-design"):
+        path = STATE / name
+        if path.exists() and (choice := path.read_text().strip()) in valid:
+            return choice
+    try:
+        previous = json.loads((STATE / "mode-restore.json").read_text()).get("design")
+        if previous in valid:
+            return previous
+    except (OSError, ValueError, AttributeError, TypeError):
+        pass
+    return "copper"
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("design", nargs="?")
@@ -32,7 +48,7 @@ def main():
     selected = STATE / "design"
     choice = args.design
     if args.restore:
-        choice = selected.read_text().strip() if selected.exists() else "wallpaper"
+        choice = startup_design(designs)
     if not choice:
         command = ["zenity", "--list", "--title=Desktop Designs", "--width=760",
                    "--height=330", "--column=ID", "--column=Design",
